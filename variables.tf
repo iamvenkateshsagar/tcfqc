@@ -1,16 +1,16 @@
 variable "aws_region" {
-  description = "AWS Region to mention"
   type        = string
+  description = "AWS region to deploy into"
   default     = "us-east-1"
 }
 
 variable "bucket_name" {
-  description = "Unique S3 bucket name"
   type        = string
+  description = "Name of the S3 bucket"
 }
 
 variable "environment" {
-  description = "Environment name"
   type        = string
-  default     = "dev"
+  description = "Environment tag (e.g., dev, learning)"
+  default     = "learning"
 }
