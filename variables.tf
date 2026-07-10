@@ -1,11 +1,16 @@
-variable "instance_name" {
-  description = "Value of the EC2 instance's Name tag."
+variable "aws_region" {
+  description = "AWS Region"
   type        = string
-  default     = "learn-terraform"
+  default     = "us-east-1"
 }
 
-variable "instance_type" {
-  description = "The EC2 instance's type."
+variable "bucket_name" {
+  description = "Unique S3 bucket name"
   type        = string
-  default     = "t2.micro"
+}
+
+variable "environment" {
+  description = "Environment name"
+  type        = string
+  default     = "dev"
 }

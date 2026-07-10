@@ -1,45 +1,24 @@
-provider "aws" {
-  region = "us-west-2"
-}
+terraform {
+  required_version = ">= 1.0"
 
-data "aws_availability_zones" "available" {
-  state = "available"
-}
-
-data "aws_ami" "ubuntu" {
-  most_recent = true
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
   }
-
-  owners = ["099720109477"] # Canonical
 }
 
-module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "5.19.0"
-
-  name = "learn-hcp-terraform"
-  cidr = "10.0.0.0/16"
-
-  azs             = data.aws_availability_zones.available.names
-  private_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
-  public_subnets  = ["10.0.101.0/24"]
-
-  enable_dns_hostnames = true
+provider "aws" {
+  region = var.aws_region
 }
 
-
-resource "aws_instance" "app_server" {
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = var.instance_type
-
-  vpc_security_group_ids = [module.vpc.default_security_group_id]
-  subnet_id              = module.vpc.private_subnets[0]
+resource "aws_s3_bucket" "this" {
+  bucket = var.bucket_name
 
   tags = {
-    Name = var.instance_name
+    Name        = var.bucket_name
+    Environment = var.environment
+    ManagedBy   = "Terraform"
   }
 }

@@ -1,12 +1,14 @@
-output "instance_hostname" {
-  description = "Private DNS name of the EC2 instance."
-  value       = aws_instance.app_server.private_dns
+output "bucket_name" {
+  description = "S3 Bucket Name"
+  value       = aws_s3_bucket.this.bucket
 }
 
-output "instance_security_group_ids" {
-  value = aws_instance.app_server.vpc_security_group_ids
+output "bucket_arn" {
+  description = "S3 Bucket ARN"
+  value       = aws_s3_bucket.this.arn
 }
 
-output "instance_subnet" {
-  value = aws_instance.app_server.subnet_id
+output "bucket_id" {
+  description = "S3 Bucket ID"
+  value       = aws_s3_bucket.this.id
 }
